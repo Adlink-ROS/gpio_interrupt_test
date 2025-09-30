@@ -32,7 +32,11 @@
             // gpios = <&tegra_aon_gpio TEGRA234_AON_GPIO(BB, 0) GPIO_ACTIVE_HIGH>;
             // => TEGRA234_AON_GPIO(BB, 0) = 1*8 + 0 = 8
             // => GPIO_ACTIVE_LOW = 1, GPIO_ACTIVE_HIGH = 0
-            pps-in-gpios = <&tegra_aon_gpio 8 0>;
+            
+		// JP5:
+		// pps-in-gpios = <&tegra_aon_gpio 8 0>;
+		// JP6:
+		pps-in-gpios = <&gpio_aon 8 0>;
           };
 
             
