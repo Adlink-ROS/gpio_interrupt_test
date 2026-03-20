@@ -19,26 +19,30 @@
 
 
 / {
-    overlay-name = "PPS_IEEE1588 By I210 Device Tree Overlay";
-    compatible = "nvidia,p3737-0000+p3701-0000", "nvidia,tegra234", "nvidia,tegra23x";
-    jetson-header-name = "Jetson AGX CSI Connector";
+    overlay-name = "FPGA-X-INT Device Tree Overlay";
+    jetson-header-name = "Jetson 24pin CSI Connector";
+    compatible = "nvidia,p3768-0000+p3767-0000", "nvidia,p3767-0000", "nvidia,tegra234", "nvidia,tegra23x";
 
     fragment@0 {
       target-path = "/";
         __overlay__ {
-          adlink_pps_in {
+          fpga_1_int {
             status = "okay";
-            compatible = "adlink-pps-i210";
-            // gpios = <&tegra_aon_gpio TEGRA234_AON_GPIO(BB, 0) GPIO_ACTIVE_HIGH>;
-            // => TEGRA234_AON_GPIO(BB, 0) = 1*8 + 0 = 8
+            compatible = "adlink-fpga-int";
+            // gpios = <&gpio TEGRA234_MAIN_GPIO(H, 6) GPIO_ACTIVE_HIGH>;
+            // => TEGRA234_MAIN_GPIO(H, 6) = 7*8 + 6 = 62
             // => GPIO_ACTIVE_LOW = 1, GPIO_ACTIVE_HIGH = 0
-            
-		// JP5:
-		// pps-in-gpios = <&tegra_aon_gpio 8 0>;
-		// JP6:
-		pps-in-gpios = <&gpio_aon 8 0>;
+            fpga-int-gpios = <&gpio 62 0>;
           };
 
+          fpga_2_int {
+            status = "okay";
+            compatible = "adlink-fpga-int";
+            // gpios = <&gpio TEGRA234_MAIN_GPIO(AC, 0) GPIO_ACTIVE_HIGH>;
+            // => TEGRA234_MAIN_GPIO(AC, 0) = 20*8 + 0 = 160
+            // => GPIO_ACTIVE_LOW = 1, GPIO_ACTIVE_HIGH = 0
+            fpga-int-gpios = <&gpio 160 0>;
+          };
             
         };
     };
